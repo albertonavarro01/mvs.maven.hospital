@@ -1,0 +1,506 @@
+openapi: 3.0.4
+info:
+  title: Hospital Management System API
+  description: API para la gestión integral de un hospital con respuestas estandarizadas.
+  version: 1.0.0
+  contact:
+    email: soporte@hospital.com
+
+servers:
+  - url: http://localhost:8082
+
+tags:
+  - name: Patient
+    description: Operations about Patient
+  - name: Medicos
+    description: Operations about Medicos
+  - name: Citas
+    description: Operations about Citas
+  - name: Seguro
+    description: Operations about Seguro
+paths:
+  /patient:
+    get:
+      tags:
+        - Patient
+      summary: Obtener lista de pacientes
+      description: Devuelve todos los pacientes registrados en el sistema.
+      operationId: getListPatient
+      responses:
+        '200':
+          description: Lista de pacientes obtenida correctamente
+          content:
+            application/json:
+              schema:
+                # type: array    es para generar un flux
+                #  items:
+                $ref: '#/components/schemas/ResponsePatientDTO'
+
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+    post:
+      tags:
+        - Patient
+      summary: Crear un nuevo paciente
+      description: Registra un nuevo paciente en la base de datos.
+      operationId: createNewPatient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponsePatientDTO'
+      responses:
+        '201':
+          description: Paciente creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponsePatientDTO'
+
+        '400':
+          description: Error en los datos de entrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+    delete:
+      tags:
+        - Patient
+      summary: Elimina un patient por ID
+      description: Elimina un patient por ID
+      operationId: deletePatientById
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: id del paciente a eliminar
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponsePatientDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+
+
+  /patient/findBynombres:
+    get:
+      tags:
+        - Patient
+      summary: Obtener lista de pacientes por nombres
+      description: Get all patient status by name
+      operationId: getListPatientBynombres
+      parameters:
+        - name: nombres
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Nombre del paciente a buscar
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponsePatientDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+  /patient/findById:
+    get:
+      tags:
+        - Patient
+      summary: Obtener lista de pacientes por nombres
+      description: Get all patient status by id
+      operationId: getListPatientById
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: id del paciente a buscar
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponsePatientDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+  /medicos:
+    get:
+      tags: [Medicos]
+      summary: Obtener lista de médicos
+      description: Devuelve todos los médicos registrados en el sistema.
+      operationId: getListMedico
+      responses:
+        '200':
+          description: Lista de médicos obtenida correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMedicosDTO'
+
+    post:
+      tags: [Medicos]
+      summary: Crear un nuevo Medicos
+      description: Registra un nuevo medico en la base de datos.
+      operationId: createNewMedicos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponseMedicosDTO'
+      responses:
+        '201':
+          description: Medico creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMedicosDTO'
+
+        '400':
+          description: Error en los datos de entrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+  /medicos/findBynombres:
+    get:
+      tags:
+        - Medicos
+      summary: Obtener lista de medicos por nombres
+      description: Get all medicos status by name
+      operationId: getListMedicosBynombres
+      parameters:
+        - name: nombres
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Nombre del medico a buscar
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseMedicosDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+
+  /citas:
+    get:
+      tags:
+        - Citas
+      summary: Obtener lista de citas médicas
+      description: Devuelve todas las citas médicas registradas en el sistema.
+      operationId: getListCitas
+      responses:
+        '200':
+          description: Lista de citas obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseCitasDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+    delete:
+      tags:
+        - Citas
+      summary: Eliminar una cita médica por ID
+      description: Elimina una cita médica específica por su ID.
+      operationId: deleteCitaById
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID de la cita médica a eliminar
+      responses:
+        '200':
+          description: Cita médica eliminada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseCitasDTO'
+        '400':
+          description: Solicitud incorrecta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDTO'
+  /citas/{id}:
+    get:
+      tags:
+        - Citas
+      summary: Get all Citas by id.
+      description: Get all Citas.
+      operationId: getAllCitasById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Id of Citas
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseCitasDTO'
+        '400':
+          description: Invalid username supplied
+
+
+  /Seguro:
+    get:
+      tags:
+        - Seguro
+      summary: Obtener lista de pacientes
+      description: Devuelve todos los pacientes registrados en el sistema.
+      operationId: getListSeguros
+      responses:
+        '200':
+          description: Lista de seguros obtenida correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseSeguroDTO'
+    post:
+      tags:
+        - Seguro
+      summary: Crear un nuevo seguro
+      operationId: createSeguro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponseSeguroDTO'
+      responses:
+        '201':
+          description: Seguro creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseSeguroDTO'
+
+  /Seguros/findById:
+    get:
+      tags:
+        - Seguro
+      summary: Obtener seguros por ID
+      operationId: getSeguroById
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Seguro obtenido correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseSeguroDTO'
+        '404':
+          description: Seguro no encontrado
+
+components:
+  schemas:
+    ResponsePatientDTO:
+      type: object
+      required: [nombres, apellidos, dni, genero, fechaNacimiento, tipoSangre]
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        documentType:
+          type: string
+          description: tipo documento del paciente
+          pattern: '^[DNI|CE]+$'
+          example: DNI
+        document:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Número de documento de identidad del paciente
+          example: "78653423"
+        nombres:
+          type: string
+          example: Juan
+        apellidos:
+          type: string
+          example: Pérez García
+        genero:
+          type: string
+          pattern: '^[M|F|OTROS]+$'
+          example: M
+        fechaNacimiento:
+          type: string
+          example: "1990-05-20"
+        tipoSangre:
+          type: string
+          pattern: '^[A+|A-|B+|B-|O+|O-|AB+|AB-]+$'
+          example: O+
+        estado:
+          type: boolean
+          example: true
+
+    ResponseMedicosDTO:
+      type: object
+      required: [nombres, apellidos, especialidad, cmp]
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 12
+        nombres:
+          type: string
+          example: María
+        apellidos:
+          type: string
+          example: López Fernández
+        fecha_nacimiento:
+          type: string
+          format: date
+          example: '2025-08-20'
+        especialidad:
+          type: string
+          example: Cardiología
+        cmp:
+          type: string
+          description: Código de médico colegiado
+          example: "CMP123456"
+        estado:
+          type: boolean
+          example: true
+          description: activo o inactivo
+
+    ResponseCitasDTO:
+      type: object
+      required: [fechaHora, pacienteId, medicoId, estado]
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        fechaHora:
+          type: string
+          pattern: '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) (0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$'
+          example: '2025-08-02 07:48:56'
+        medicoId:
+          type: integer
+          format: int32
+          example: 1
+        patientId:
+          type: integer
+          format: int32
+          example: 1
+        estado:
+          type: string
+          enum: [PROGRAMADO, CONFIRMADO, COMPLETADO, CANCELADO]
+          example: PROGRAMADA
+        turno:
+          type: string
+          enum: [M,T,N]
+          example: M
+        medico:
+          $ref: '#/components/schemas/ResponseMedicosDTO'
+        patient:
+          $ref: '#/components/schemas/ResponsePatientDTO'
+
+
+    ResponseSeguroDTO:
+      type: object
+      required: [nombre, tipo]
+      properties:
+        id:
+          type: string
+          example: "seg-001"
+        nombre:
+          type: string
+          example: SIS
+        tipo:
+          type: string
+          enum: [PUBLICO, PRIVADO]
+        estado:
+          type: string
+          enum: [ACTIVO, INACTIVO]
+
+
+    ErrorDTO:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        code:
+          type: integer
+          example: 400
+        message:
+          type: string
+          example: Error de validación
+        errors:
+          type: array
+          description: Lista de errores de validación
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: dni
+              message:
+                type: string
+                example: El DNI es obligatorio
+          example: PUBLICO
+
+
